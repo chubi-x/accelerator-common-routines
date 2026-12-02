@@ -48,7 +48,7 @@ RUN mkdir -p /home/coder/R/library && \
 
 # --- Disable Settings ---
 RUN mkdir -p /home/coder/.local/share/code-server/User && \
-    echo '{"chat.disableAIFeatures": true, "chat.editor.enabled": false, "security.workspace.trust.enabled": false, "terminal.integrated.defaultProfile.linux": "bash"}' > /home/coder/.local/share/code-server/User/settings.json
+    echo '{"chat.disableAIFeatures": true, "chat.editor.enabled": false, "security.workspace.trust.enabled": false, "terminal.integrated.defaultProfile.linux": "bash", "extensions.autoUpdate": false, "extensions.autoCheckUpdates": false}' > /home/coder/.local/share/code-server/User/settings.json
 
 # Install extensions
 RUN code-server --install-extension Anthropic.claude-code \
