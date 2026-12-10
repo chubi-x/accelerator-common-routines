@@ -58,7 +58,8 @@ RUN code-server --install-extension Anthropic.claude-code \
     && code-server --install-extension REditorSupport.r
 
 # Codex (openai.chatgpt) refuses to start unless CODEX_HOME (/home/coder/.codex) exists.
-RUN mkdir -p /home/coder/.codex
+# /home/coder/.claude holds container-local Claude credentials when sessions persist to wdrv.
+RUN mkdir -p /home/coder/.codex /home/coder/.claude
 
 # Copy the entrypoint script
 COPY --chown=65534:65534 ./vscode/entrypoint.sh /usr/bin/entrypoint.sh
