@@ -13,7 +13,7 @@ WORKSPACE_DIR="${WORKSPACE_DIR:-/mnt/wdrv}"
 export CLAUDE_SECURESTORAGE_CONFIG_DIR="/home/coder/.claude"
 
 # Persist Claude sessions/config in the selected wdrv folder when mounted read-write.
-if [ -n "${WDRV_FOLDER:-}" ] && [ -w "/mnt/wdrv/$WDRV_FOLDER" ]; then
+if [ -n "${WDRV_FOLDER:-}" ] && [ "${WDRV_ACCESS:-}" = "read-write" ] && [ -w "/mnt/wdrv/$WDRV_FOLDER" ]; then
   export CLAUDE_CONFIG_DIR="/mnt/wdrv/$WDRV_FOLDER/.claude"
   mkdir -p "$CLAUDE_CONFIG_DIR"
   echo ">>> Persisting Claude Code state in $CLAUDE_CONFIG_DIR (credentials stay in $CLAUDE_SECURESTORAGE_CONFIG_DIR)"
